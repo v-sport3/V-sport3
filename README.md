@@ -1,16 +1,20 @@
-## Hi there 👋
+# Tippmix-v-sport
+V-sport tipp adó bot telegramra és adat kaparás
 
-<!--
-**v-sport3/V-sport3** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Scraper/poller
 
-Here are some ideas to get you started:
+- VF endpoints (no Selenium):
+  - timings: `/vflmshop/timeline/get-timings/get-timings.json`
+  - matches: `/vflmshop/timeline/get-matches/get-matches.json?competition_id=...`
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Run
+
+```
+python -m scraper.cli                    # quick check endpoints + widgets loader
+python -m scraper.cli poll               # start continuous poller
+python -m scraper.cli poll-once          # fetch single snapshot and exit
+
+# with sinks
+python -m scraper.cli poll-once events.jsonl events.csv
+python -m scraper.cli poll events.jsonl events.csv
+```
